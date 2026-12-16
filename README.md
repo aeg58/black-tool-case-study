@@ -30,9 +30,9 @@ Black Wool Project · **Project Lead & Developer** · [Türkçe](README.tr.md)
 | **Tools** | 19 tools exposed to the AI assistant: 16 read-only, 1 that changes only Black Tool's own database, 2 that write to a client's Meta account |
 | **Writes so far** | 9 approved write operations on real client accounts (campaign shells and ad sets), every one created **paused** |
 | **Panel** | Overview, brands, connections, ads, marketplace, products, order and product questions, approval box |
-| **Codebase** | ~5,900 lines of server TypeScript · ~4,600 lines of panel code · 47 test files / 424 test cases · 415 commits |
+| **Codebase** | ~5,900 lines of server TypeScript · ~4,600 lines of panel code · 47 test files / 424 test cases · 422 commits |
 
-<sub>Measured from the repository on 28 Oct 2026. The write count comes from the project's own approval log.</sub>
+<sub>Measured from the repository on 16 Dec 2026. The write count comes from the project's own approval log, read on 28 Oct 2026.</sub>
 
 ---
 

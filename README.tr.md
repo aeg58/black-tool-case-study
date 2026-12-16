@@ -30,9 +30,9 @@ Black Wool Project · **Project Lead & Developer** · [English](README.md)
 | **Araçlar** | Yapay zekâ asistanına açık 19 araç: 16'sı yalnız okur, 1'i yalnız Black Tool'un kendi veritabanını değiştirir, 2'si müşterinin Meta hesabına yazar |
 | **Bugüne kadarki yazmalar** | Gerçek müşteri hesaplarında 9 onaylı yazma işlemi (kampanya kabukları ve reklam setleri), hepsi **duraklatılmış** açıldı |
 | **Panel** | Genel bakış, markalar, bağlantılar, reklam, pazaryeri, ürünler, sipariş ve ürün soruları, onay kutusu |
-| **Kod tabanı** | ~5.900 satır sunucu TypeScript'i · ~4.600 satır panel kodu · 47 sınav dosyası / 424 sınav durumu · 415 commit |
+| **Kod tabanı** | ~5.900 satır sunucu TypeScript'i · ~4.600 satır panel kodu · 47 sınav dosyası / 424 sınav durumu · 422 commit |
 
-<sub>28 Ekim 2026'da depodan ölçüldü. Yazma sayısı projenin kendi onay kaydından.</sub>
+<sub>16 Aralık 2026'da depodan ölçüldü. Yazma sayısı projenin kendi onay kaydından, 28 Ekim 2026'da okundu.</sub>
 
 ---
 
