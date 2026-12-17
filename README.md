@@ -4,7 +4,7 @@
 
 **A brand-isolated MCP gateway that lets an AI assistant read client ad and marketplace accounts — and write only behind an exact approval phrase**
 
-![Status](https://img.shields.io/badge/status-internal%20tool%20·%20in%20use-2e7d32)
+![Status](https://img.shields.io/badge/status-internal%20tool%20·%20runs%20locally-455a64)
 ![Version](https://img.shields.io/badge/version-0.1.0-455a64)
 ![TypeScript](https://img.shields.io/badge/TypeScript-Node%2024-3178c6?logo=typescript&logoColor=white)
 ![MCP](https://img.shields.io/badge/Model%20Context%20Protocol-server-111111)
@@ -30,7 +30,7 @@ Black Wool Project · **Project Lead & Developer** · [Türkçe](README.tr.md)
 | **Tools** | 19 tools exposed to the AI assistant: 16 read-only, 1 that changes only Black Tool's own database, 2 that write to a client's Meta account |
 | **Writes so far** | 9 approved write operations on real client accounts (campaign shells and ad sets), every one created **paused** |
 | **Panel** | Overview, brands, connections, ads, marketplace, products, order and product questions, approval box |
-| **Codebase** | ~5,900 lines of server TypeScript · ~4,600 lines of panel code · 47 test files / 424 test cases · 422 commits |
+| **Codebase** | ~5,900 lines of server TypeScript · ~4,000 lines of panel code · 47 test files / 424 test cases · 422 commits |
 
 <sub>Measured from the repository on 16 Dec 2026. The write count comes from the project's own approval log, read on 28 Oct 2026.</sub>
 
@@ -92,7 +92,7 @@ The two Meta write tools (create a campaign, create an ad set copied from an exi
 a **preview only** unless the call includes the exact phrase `YAZMA OK` ("write OK"). Every write
 also requires a written justification that goes into the audit log, and everything created starts
 as **PAUSED**, so a person turns it on in Meta after checking it. Budgets are entered in lira and
-converted to Meta's minor units by the tool, not by the model.
+converted to Meta's minor units by the tool, not by the model. In preview mode nothing is written to the client's account: the campaign preview sends no request to Meta at all, and the ad-set preview only reads its template. The third state-changing tool, which switches a brand on or off in Black Tool's own database, has no preview: without its own exact phrase the call is refused and nothing changes.
 
 ```mermaid
 sequenceDiagram
@@ -101,7 +101,7 @@ sequenceDiagram
     participant H as Human
     participant M as Meta
     AI->>BT: meta_create_adset(template, budget, …)
-    BT-->>AI: PREVIEW — nothing sent
+    BT-->>AI: PREVIEW — nothing written (template read only)
     AI->>H: shows preview, asks for approval
     H->>AI: "YAZMA OK"
     AI->>BT: same call + onay="YAZMA OK" + reason
