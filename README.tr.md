@@ -4,7 +4,7 @@
 
 **Yapay zekâ asistanının müşteri reklam ve pazaryeri hesaplarını marka marka ayrılmış hâlde okuduğu — ve yalnız birebir onay sözüyle yazabildiği — MCP geçidi**
 
-![Durum](https://img.shields.io/badge/durum-i%C3%A7%20ara%C3%A7%20·%20kullan%C4%B1mda-2e7d32)
+![Durum](https://img.shields.io/badge/durum-i%C3%A7%20ara%C3%A7%20·%20yerelde%20%C3%A7al%C4%B1%C5%9F%C4%B1yor-455a64)
 ![Sürüm](https://img.shields.io/badge/s%C3%BCr%C3%BCm-0.1.0-455a64)
 ![TypeScript](https://img.shields.io/badge/TypeScript-Node%2024-3178c6?logo=typescript&logoColor=white)
 ![MCP](https://img.shields.io/badge/Model%20Context%20Protocol-sunucu-111111)
@@ -30,7 +30,7 @@ Black Wool Project · **Project Lead & Developer** · [English](README.md)
 | **Araçlar** | Yapay zekâ asistanına açık 19 araç: 16'sı yalnız okur, 1'i yalnız Black Tool'un kendi veritabanını değiştirir, 2'si müşterinin Meta hesabına yazar |
 | **Bugüne kadarki yazmalar** | Gerçek müşteri hesaplarında 9 onaylı yazma işlemi (kampanya kabukları ve reklam setleri), hepsi **duraklatılmış** açıldı |
 | **Panel** | Genel bakış, markalar, bağlantılar, reklam, pazaryeri, ürünler, sipariş ve ürün soruları, onay kutusu |
-| **Kod tabanı** | ~5.900 satır sunucu TypeScript'i · ~4.600 satır panel kodu · 47 sınav dosyası / 424 sınav durumu · 422 commit |
+| **Kod tabanı** | ~5.900 satır sunucu TypeScript'i · ~4.000 satır panel kodu · 47 sınav dosyası / 424 sınav durumu · 422 commit |
 
 <sub>16 Aralık 2026'da depodan ölçüldü. Yazma sayısı projenin kendi onay kaydından, 28 Ekim 2026'da okundu.</sub>
 
@@ -91,7 +91,7 @@ hiçbir zaman sessizce yazma yetkisiyle çalışamıyor.
 birebir `YAZMA OK` sözü yoksa **yalnız önizleme** üretiyor. Her yazma ayrıca denetim kaydına giden
 yazılı bir gerekçe istiyor ve açılan her şey **PAUSED (duraklatılmış)** başlıyor; bir insan kontrol
 edip Meta'da açıyor. Bütçeler lira olarak giriliyor ve Meta'nın kuruş birimine çeviriyi model değil
-araç yapıyor.
+araç yapıyor. Önizlemede müşteri hesabına hiçbir şey yazılmıyor: kampanya önizlemesi Meta'ya hiç istek göndermiyor, reklam seti önizlemesi yalnız şablonunu okuyor. Durum değiştiren üçüncü araç, yani markayı Black Tool'un kendi veritabanında açıp kapatan araç, önizleme üretmiyor: kendi birebir onay sözü yoksa çağrı reddediliyor ve hiçbir şey değişmiyor.
 
 ```mermaid
 sequenceDiagram
@@ -100,7 +100,7 @@ sequenceDiagram
     participant H as İnsan
     participant M as Meta
     AI->>BT: meta_create_adset(şablon, bütçe, …)
-    BT-->>AI: ÖNİZLEME — hiçbir şey gönderilmedi
+    BT-->>AI: ÖNİZLEME — hiçbir şey yazılmadı (yalnız şablon okundu)
     AI->>H: önizlemeyi gösterir, onay ister
     H->>AI: "YAZMA OK"
     AI->>BT: aynı çağrı + onay="YAZMA OK" + gerekçe
